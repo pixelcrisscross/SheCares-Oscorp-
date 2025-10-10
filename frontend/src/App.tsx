@@ -1,37 +1,40 @@
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { Routes, Route } from "react-router-dom";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
-import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
-import PregnancyCare from "./pages/PregnancyCare";
-import PeriodTracking from "./pages/PeriodTracking";
-import MentalWellness from "./pages/MentalWellness";
-import Report from "./pages/Report";
+import Pregnancy from "./pages/Pregnancy";
+import Periods from "./pages/Periods";
+import MentalHealth from "./pages/MentalHealth";
+import Caretaker from "./pages/Caretaker";
+import Wearable from "./pages/Wearable";
+import FoodAnalyzer from "./pages/FoodAnalyzer";
 import NotFound from "./pages/NotFound";
-import { RequireAuth } from "./components/RequireAuth";
-import TherapistSupport from "./pages/TherapistSupport";
-import BookingPage from "./pages/BookingPage";
-import FindProfessional from "./pages/FindProfessional";
+
+const queryClient = new QueryClient();
 
 const App = () => (
-  <>
-    <Toaster />
-    <Sonner />
-    <Routes>
-      <Route path="/" element={<Index />} />
-      <Route path="/auth" element={<Auth />} />
-      <Route path="/dashboard" element={<RequireAuth><Dashboard /></RequireAuth>} />
-      <Route path="/pregnancy-care" element={<RequireAuth><PregnancyCare /></RequireAuth>} />
-      <Route path="/period-tracking" element={<RequireAuth><PeriodTracking /></RequireAuth>} />
-      <Route path="/mental-wellness" element={<RequireAuth><MentalWellness /></RequireAuth>} />
-      <Route path="/report" element={<RequireAuth><Report /></RequireAuth>} />
-      <Route path="/therapist-support" element={<RequireAuth><TherapistSupport /></RequireAuth>} />
-      <Route path="/booking" element={<RequireAuth><BookingPage /></RequireAuth>} />
-      <Route path="/find/:type" element={<RequireAuth><FindProfessional /></RequireAuth>} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
-  </>
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/pregnancy" element={<Pregnancy />} />
+          <Route path="/periods" element={<Periods />} />
+          <Route path="/mental-health" element={<MentalHealth />} />
+          <Route path="/caretaker" element={<Caretaker />} />
+          <Route path="/wearable" element={<Wearable />} />
+          <Route path="/food-analyzer" element={<FoodAnalyzer />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
 );
 
 export default App;
